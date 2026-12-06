@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emi Make — Maquiagem e Escova</title>
+    <meta
+      name="description"
+      content="Estúdio de beleza especializado em maquiagem profissional, e escova para ensaios fotgráficos. Agende seu horário."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap"
+    />
+    <style>
+      :root {
+        --blush: #e8b6c2;
+        --rose: #c9879b;
+        --nude: #f6e4e0;
+        --cream: #fff8f5;
+        --white: #ffffff;
+        --ink: #3a2530;
+        --soft: #7a6670;
+        --gold: #c9a24b;
+        --gold2: #f0d58a;
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --script: "Pinyon Script", "Brush Script MT", cursive;
+        --sans: "Jost", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--white);
+        line-height: 1.6;
+        font-size: 17px;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: auto;
+        padding: 0 24px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 500;
+        line-height: 1.1;
+      }
+      h2 {
+        font-size: clamp(2rem, 4.5vw, 3.2rem);
+      }
+      .script {
+        font-family: var(--script);
+        color: var(--rose);
+        font-weight: 400;
+      }
+      .tag {
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--rose);
+      }
+      /* botões */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.9em 1.7em;
+        border-radius: 999px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          background 0.25s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn-pink {
+        background: var(--rose);
+        color: #fff;
+        box-shadow: 0 8px 20px -8px var(--rose);
+      }
+      .btn-pink::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -70%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          100deg,
+          transparent,
+          rgba(240, 213, 138, 0.85),
+          transparent
+        );
+        transform: skewX(-20deg);
+        animation: shine 3.6s infinite;
+      }
+      @keyframes shine {
+        0%,
+        55% {
+          left: -70%;
+        }
+        100% {
+          left: 130%;
+        }
+      }
+      .btn-line {
+        border-color: var(--gold);
+        color: var(--ink);
+        background: transparent;
+      }
+      .btn-line:hover {
+        background: var(--gold);
+        color: #fff;
+      }
+      /* header */
+      header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 50;
+        transition:
+          background 0.3s,
+          box-shadow 0.3s;
+      }
+      header.on {
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 1px 0 var(--gold2);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--serif);
+        font-size: 1.5rem;
+      }
+      .mono {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        display: grid;
+        place-items: center;
+        font-size: 1.1rem;
+        color: var(--gold);
+      }
+      nav ul {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+        padding: 0;
+      }
+      nav a {
+        font-size: 0.9rem;
+        position: relative;
+        padding: 0.3em 0;
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 1px;
+        width: 0;
+        background: var(--gold);
+        transition: width 0.3s;
+      }
+      nav a:hover::after {
+        width: 100%;
+      }
+      .burger {
+        display: none;
+        background: none;
+        border: 0;
+        width: 44px;
+        height: 44px;
+        cursor: pointer;
+      }
+      .burger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--ink);
+        margin: 5px auto;
+        transition: 0.3s;
+      }
+      /* hero */
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        align-items: center;
+        padding: 110px 0 70px;
+        background:
+          radial-gradient(ellipse at 80% 30%, var(--nude), transparent 60%),
+          var(--cream);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      .hero .tag {
+        display: inline-block;
+        padding: 0.5em 1.1em;
+        border: 1px solid var(--gold2);
+        border-radius: 999px;
+        background: #fff;
+        margin-bottom: 1.6rem;
+      }
+      .hero h1 {
+        font-size: clamp(2.8rem, 7vw, 5.2rem);
+      }
+      .hero h1 .script {
+        display: block;
+        font-size: 1.25em;
+        margin-top: 0.1em;
+        position: relative;
+        width: max-content;
+        max-width: 100%;
+      }
+      .hero h1 .script::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.05em;
+        height: 2px;
+        width: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--gold),
+          var(--gold2),
+          transparent
+        );
+        transform-origin: left;
+        animation: draw 1.6s 0.6s both;
+      }
+      @keyframes draw {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+      .hero p.sub {
+        margin: 1.6rem 0 2rem;
+        color: var(--soft);
+        max-width: 30em;
+      }
+      .cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .hero-img {
+        position: relative;
+        aspect-ratio: 4/5;
+        border-radius: 200px 200px 24px 24px;
+        overflow: hidden;
+      }
+      .hero-frame {
+        position: relative;
+      }
+      .hero-frame::before {
+        content: "";
+        position: absolute;
+        inset: -14px;
+        border: 1px solid var(--gold);
+        border-radius: 214px 214px 36px 36px;
+        animation: pulse 4s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          inset: -22px;
+          opacity: 0.35;
+        }
+      }
+      .spark {
+        position: absolute;
+        color: var(--gold);
+        animation: tw 3s ease-in-out infinite;
+        font-size: 1.4rem;
+        z-index: 2;
+      }
+      @keyframes tw {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: scale(0.6) rotate(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.1) rotate(45deg);
+        }
+      }
+      /* slots de imagem */
+      .img {
+        background: linear-gradient(145deg, var(--blush), var(--nude));
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        display: grid;
+        place-items: center;
+        color: rgba(255, 255, 255, 0.9);
+        font-family: var(--script);
+        font-size: 1.5rem;
+        text-align: center;
+        padding: 1rem;
+      }
+      .img.has {
+        font-size: 0;
+        color: transparent;
+      }
+      /* diferenciais */
+      .dif {
+        background: var(--white);
+        border-block: 1px solid var(--nude);
+      }
+      .dif .wrap {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding-block: 2.4rem;
+      }
+      .dif div {
+        text-align: center;
+        padding: 0 1rem;
+        border-left: 1px solid var(--nude);
+      }
+      .dif div:first-child {
+        border: 0;
+      }
+      .ico {
+        width: 54px;
+        height: 54px;
+        margin: 0 auto 0.8rem;
+        border-radius: 50%;
+        background: var(--nude);
+        display: grid;
+        place-items: center;
+        color: var(--gold);
+        font-size: 1.3rem;
+        transition:
+          transform 0.4s,
+          background 0.3s;
+      }
+      .dif div:hover .ico {
+        transform: rotate(360deg);
+        background: var(--gold2);
+      }
+      .dif b {
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 600;
+        display: block;
+      }
+      .dif small {
+        color: var(--soft);
+        font-size: 0.9rem;
+      }
+      /* seções */
+      section {
+        padding: 96px 0;
+      }
+      .head {
+        text-align: center;
+        max-width: 36rem;
+        margin: 0 auto 3.2rem;
+      }
+      .head p {
+        color: var(--soft);
+        margin-top: 1rem;
+      }
+      .gold-rule {
+        width: 90px;
+        height: 1px;
+        margin: 1.2rem auto 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+      /* portfólio */
+      .port {
+        background: var(--nude);
+      }
+      #grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .grow.end {
+        justify-content: flex-end;
+      }
+      .grow {
+        display: flex;
+        gap: 16px;
+        width: 100%;
+      }
+      .gi {
+        flex: none;
+        border: 0;
+        padding: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        cursor: zoom-in;
+        position: relative;
+        background: none;
+      }
+      .gi .img {
+        position: absolute;
+        inset: 0;
+      }
+      .gi::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        border: 2px solid transparent;
+        transition: border-color 0.3s;
+        pointer-events: none;
+      }
+      .gi:hover::after {
+        border-color: var(--gold);
+      }
+      .cute {
+        flex: none;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #fff, var(--blush));
+        border: 1px dashed var(--gold);
+        display: grid;
+        place-items: center;
+        align-content: center;
+        text-align: center;
+        padding: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .cute span {
+        font-size: 3.8rem;
+        line-height: 1;
+        animation: float 4s ease-in-out infinite;
+      }
+      .cute p {
+        font-family: var(--script);
+        color: var(--rose);
+        font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+        margin-top: 0.4rem;
+      }
+      .lb {
+        position: fixed;
+        inset: 0;
+        background: rgba(58, 37, 48, 0.92);
+        display: none;
+        place-items: center;
+        z-index: 100;
+        padding: 24px;
+        cursor: zoom-out;
+      }
+      .lb.on {
+        display: grid;
+        animation: fade 0.3s;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      .lb .img {
+        width: min(90vw, 560px);
+        height: min(80vh, 700px);
+        border-radius: 20px;
+        border: 2px solid var(--gold);
+      }
+      /* sobre */
+      .about .wrap {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .about .img {
+        aspect-ratio: 4/5;
+        border-radius: 24px;
+      }
+      .about-pic {
+        position: relative;
+      }
+      .about-pic::after {
+        content: "";
+        position: absolute;
+        right: -16px;
+        bottom: -16px;
+        width: 60%;
+        height: 60%;
+        border: 1px solid var(--gold);
+        border-radius: 24px;
+        z-index: -1;
+      }
+      .about p {
+        color: var(--soft);
+        margin: 1.4rem 0 2rem;
+      }
+      /* redes */
+      .social {
+        display: flex;
+        gap: 0.6rem;
+      }
+      .social a {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        display: grid;
+        place-items: center;
+        color: var(--rose);
+        background: #fff;
+        transition: 0.3s;
+      }
+      .social a:hover {
+        background: var(--gold);
+        color: #fff;
+        transform: translateY(-3px) scale(1.08);
+      }
+      .social svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+      footer .social a {
+        background: transparent;
+        color: var(--gold2);
+      }
+      .book .social {
+        justify-content: center;
+        margin-top: 1.4rem;
+      }
+      /* cta */
+      .book {
+        padding: 70px 0;
+      }
+      .book .box {
+        background: linear-gradient(120deg, var(--blush), var(--nude));
+        border-radius: 32px;
+        padding: clamp(2rem, 5vw, 4rem);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--gold2);
+      }
+      .book h2 {
+        margin-bottom: 0.8rem;
+      }
+      .book p {
+        margin-bottom: 1.8rem;
+        color: var(--ink);
+      }
+      .bow {
+        position: absolute;
+        font-size: 3rem;
+        color: var(--gold);
+        opacity: 0.55;
+        animation: float 5s ease-in-out infinite;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-12px) rotate(8deg);
+        }
+      }
+      /* rodapé */
+      footer {
+        background: #2f1b26;
+        color: #e9d4ce;
+        padding: 64px 0 28px;
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1.2fr;
+        gap: 2.5rem;
+      }
+      footer h4 {
+        font-family: var(--serif);
+        font-size: 1.2rem;
+        color: var(--gold2);
+        margin-bottom: 0.9rem;
+        font-weight: 500;
+      }
+      footer ul {
+        list-style: none;
+        padding: 0;
+      }
+      footer li {
+        margin: 0.4rem 0;
+        font-size: 0.95rem;
+      }
+      footer a:hover {
+        color: var(--gold2);
+      }
+      footer .logo {
+        color: #fff;
+        margin-bottom: 0.8rem;
+      }
+      .fine {
+        border-top: 1px solid rgba(240, 213, 138, 0.25);
+        margin-top: 2.6rem;
+        padding-top: 1.4rem;
+        text-align: center;
+        font-size: 0.85rem;
+        opacity: 0.75;
+      }
+      /* reveal: só um elemento por vez, discreto */
+      .rv {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.8s,
+          transform 0.8s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      /* responsivo */
+      @media (max-width: 900px) {
+        .burger {
+          display: block;
+        }
+        nav {
+          position: fixed;
+          inset: 76px 0 auto;
+          background: #fff;
+          padding: 1rem 24px 1.6rem;
+          display: none;
+          border-bottom: 1px solid var(--gold2);
+        }
+        nav.open {
+          display: block;
+        }
+        nav ul {
+          flex-direction: column;
+          gap: 0.4rem;
+        }
+        nav a {
+          display: block;
+          padding: 0.8em 0;
+          font-size: 1.05rem;
+        }
+        .bar > .btn {
+          display: none;
+        }
+        .hero .wrap,
+        .about .wrap {
+          grid-template-columns: 1fr;
+        }
+        .hero-frame {
+          width: 100%;
+          max-width: 100%;
+          margin: 1rem auto 0;
+          order: -1;
+        }
+        .hero {
+          padding-top: 96px;
+        }
+        .dif .wrap {
+          grid-template-columns: 1fr 1fr;
+          gap: 1.6rem 0;
+        }
+        .dif div:nth-child(3) {
+          border-left: 0;
+        }
+        .fgrid {
+          grid-template-columns: 1fr 1fr;
+        }
+        section {
+          padding: 70px 0;
+        }
+      }
+      @media (max-width: 520px) {
+        .fgrid {
+          grid-template-columns: 1fr;
+        }
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="top">
+      <div class="wrap bar">
+        <a href="#inicio" class="logo" aria-label="Início"
+          ><span class="mono" data-c="monograma"></span
+          ><span data-c="nome"></span
+        ></a>
+        <nav id="nav" aria-label="Principal">
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <div class="social" data-social></div>
+        <a class="btn btn-pink" data-wa href="#">Agendar horário</a>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <span class="spark" style="top: 18%; left: 6%">✦</span
+        ><span class="spark" style="top: 70%; left: 44%; animation-delay: 1s"
+          >✦</span
+        ><span class="spark" style="top: 12%; right: 8%; animation-delay: 2s"
+          >✦</span
+        >
+        <div class="wrap">
+          <div>
+            <span class="tag">Beauty Studio · Makeup · Escova</span>
+            <h1>Realce sua <span class="script">beleza natural</span></h1>
+            <p class="sub">
+              Beleza, cuidado e sofisticação em cada detalhe. Uma experiência
+              feita para valorizar a sua essência.
+            </p>
+            <div class="cta">
+              <a class="btn btn-pink" data-wa href="#">Agendar horário</a>
+              <a class="btn btn-line" href="#portfolio"
+                >Conheça nosso trabalho</a
+              >
+            </div>
+          </div>
+          <div class="hero-frame">
+            <div class="hero-img img" data-img="hero">Foto principal</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dif">
+        <div class="wrap">
+          <div>
+            <span class="ico">✧</span><b>Qualidade Premium</b
+            ><small>Produtos selecionados e acabamento impecável.</small>
+          </div>
+          <div>
+            <span class="ico">◆</span><b>Profissionais Especializados</b
+            ><small>Técnica, experiência e atenção aos detalhes.</small>
+          </div>
+          <div>
+            <span class="ico">♡</span><b>Cuidado e Higiene</b
+            ><small
+              >Ambiente preparado para proporcionar conforto e segurança.</small
+            >
+          </div>
+          <div>
+            <span class="ico">✦</span><b>Atendimento Personalizado</b
+            ><small>Cada atendimento respeita seu estilo e sua beleza.</small>
+          </div>
+        </div>
+      </div>
+
+      <section class="port" id="portfolio">
+        <div class="wrap">
+          <div class="head rv">
+            <span class="script" style="font-size: 2rem">Nosso trabalho</span>
+            <h2>Beleza que encanta</h2>
+            <div class="gold-rule"></div>
+            <p>
+              Cada detalhe conta uma história. Confira algumas das nossas
+              produções.
+            </p>
+          </div>
+          <div class="grid rv" id="grid"></div>
+        </div>
+      </section>
+
+      <section class="about" id="sobre">
+        <div class="wrap">
+          <div class="about-pic rv">
+            <div class="img" data-img="sobre">Foto da profissional</div>
+          </div>
+          <div class="rv">
+            <span class="script" style="font-size: 2rem">Sobre o estúdio</span>
+            <h2>Beleza com propósito</h2>
+            <p>
+              Mais do que transformar a aparência, acreditamos que cada
+              atendimento é uma oportunidade de valorizar a beleza, a
+              personalidade e a confiança de cada mulher. Nosso compromisso é
+              oferecer cuidado, dedicação e resultados que respeitam a sua
+              essência.
+            </p>
+            <a class="btn btn-line" data-wa href="#">Fale com a gente</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="book wrap">
+        <div class="box rv">
+          <span class="bow" style="top: 14%; left: 6%">❀</span
+          ><span
+            class="bow"
+            style="bottom: 12%; right: 7%; animation-delay: 1.5s"
+            >🎀</span
+          >
+          <h2>
+            Seu momento de
+            <span class="script" style="font-size: 1.2em">brilhar</span> começa
+            aqui
+          </h2>
+          <p>
+            Agende seu atendimento e permita que a gente cuide de cada detalhe.
+          </p>
+          <a class="btn btn-pink" data-wa href="#">Agendar agora</a>
+          <div class="social" data-social></div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="contato">
+      <div class="wrap">
+        <div class="fgrid">
+          <div>
+            <div class="logo">
+              <span class="mono" data-c="monograma"></span
+              ><span data-c="nome"></span>
+            </div>
+            <p style="font-size: 0.95rem; max-width: 22em">
+              Realce sua essência. Sua beleza merece esse cuidado.
+            </p>
+            <div class="social" data-social style="margin-top: 1.2rem"></div>
+          </div>
+          <div>
+            <h4>Navegação</h4>
+            <ul>
+              <li><a href="#inicio">Início</a></li>
+              <li><a href="#portfolio">Portfólio</a></li>
+              <li><a href="#sobre">Sobre</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contato</h4>
+            <ul id="contatos"></ul>
+          </div>
+        </div>
+        <p class="fine">
+          © <span id="ano"></span> <span data-c="nome"></span>. Todos os
+          direitos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <div class="lb" id="lb" role="dialog" aria-label="Imagem ampliada">
+      <div class="img" id="lbimg"></div>
+    </div>
+
+    <script>
+      /* ============ DADOS EDITÁVEIS — altere só este bloco ============ */
+      const CONFIG = {
+        nome: "Emilene Valêncio",
+        monograma: "EV",
+        whatsapp: "5567991736393", // só números com DDI+DDD. Ex.: 5567999999999
+        mensagemPadrao: "Olá! Gostaria de agendar um horário.",
+        instagram: "https:/instagram.com/emi.makecg", // Ex.: https://instagram.com/seuperfil
+        tiktok: "", // opcional
+        endereco: "", // Ex.: Rua X, 123 — Campo Grande/MS
+        horarios: "", // Ex.: Seg a Sáb, 9h às 19h
+        // Caminhos ou links das fotos. Vazio = espaço reservado rosado.
+        imagens: {
+          hero: "foto2.jpeg",
+          sobre: "foto3.jpeg",
+          galeria: ["foto1.jpeg", "foto5.jpeg", "foto6.jpeg", "foto4.jpeg"], // 4 fotos, todas diferentes
+        },
+      };
+      /* ================================================================= */
+      const $ = (s, e = document) => e.querySelector(s),
+        $$ = (s, e = document) => [...e.querySelectorAll(s)];
+      const wa = (m) =>
+        CONFIG.whatsapp
+          ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m || CONFIG.mensagemPadrao)}`
+          : "";
+      $$("[data-c]").forEach((e) => (e.textContent = CONFIG[e.dataset.c]));
+      $("#ano").textContent = new Date().getFullYear();
+      // botões de WhatsApp e Instagram (início e fim da página)
+      const IC = {
+        wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>',
+        ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>',
+      };
+      $$("[data-social]").forEach((e) => {
+        const w = wa(),
+          i = CONFIG.instagram;
+        e.innerHTML = `<a href="${w || "#contato"}" aria-label="WhatsApp" ${w ? 'target="_blank" rel="noopener"' : ""}>${IC.wa}</a><a href="${i || "#contato"}" aria-label="Instagram" ${i ? 'target="_blank" rel="noopener"' : ""}>${IC.ig}</a>`;
+      });
+      // WhatsApp: sem número configurado, leva para o contato no rodapé
+      $$("[data-wa]").forEach((a) => {
+        const u = wa(a.dataset.msg);
+        if (u) {
+          a.href = u;
+          a.target = "_blank";
+          a.rel = "noopener";
+        } else a.href = "#contato";
+      });
+      // imagens
+      const setImg = (el, src) => {
+        if (src) {
+          el.style.backgroundImage = `url("${src}")`;
+          el.classList.add("has");
+        }
+      };
+      $$("[data-img]").forEach((e) => setImg(e, CONFIG.imagens[e.dataset.img]));
+      // galeria
+      const labels = ["Maquiagem", "Olhar", "Unhas", "Evento"];
+      const grid = $("#grid");
+      const CUTE_HTML =
+        '<div class="cute c2" data-r="1.35" aria-hidden="true"><i class="spark" style="top:14%;left:12%">✦</i><i class="spark" style="bottom:16%;right:14%;animation-delay:1.2s">✦</i><span>🎀</span><p>com carinho em cada detalhe ♡</p></div>';
+      grid.innerHTML =
+        CONFIG.imagens.galeria
+          .map(
+            (_, i) =>
+              `<button class="gi" data-r="1" aria-label="Ampliar: ${labels[i] || "Foto"}"><div class="img">${labels[i] || "Foto"}</div></button>`,
+          )
+          .join("") + CUTE_HTML;
+      const els = [...grid.children];
+      const photos = els.slice(0, -1);
+      // lê a proporção real de cada foto: nada é cortado
+      photos.forEach((b, i) => {
+        const src = CONFIG.imagens.galeria[i];
+        setImg($(".img", b), src);
+        if (!src) return;
+        const im = new Image();
+        im.onload = () => {
+          b.dataset.r = im.naturalWidth / im.naturalHeight;
+          layout();
+        };
+        im.src = src;
+      });
+      // layout justificado: cada linha ocupa a largura toda, sem recorte
+      const GAP = 16;
+      let raf;
+      function layout() {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const W = grid.clientWidth;
+          if (!W) return;
+          const target =
+            innerWidth <= 520 ? 180 : innerWidth <= 900 ? 220 : 280;
+          const rows = [];
+          let cur = [],
+            sum = 0;
+          els.forEach((el) => {
+            const r = +el.dataset.r || 1;
+            if (cur.length && (sum + r) * target + GAP * cur.length > W) {
+              rows.push({ items: cur, full: true });
+              cur = [];
+              sum = 0;
+            }
+            cur.push(el);
+            sum += r;
+          });
+          if (cur.length) rows.push({ items: cur, full: false });
+          grid.innerHTML = "";
+          rows.forEach((row) => {
+            const rowEl = document.createElement("div");
+            rowEl.className = row.full ? "grow" : "grow end";
+            const ratios = row.items.map((el) => +el.dataset.r || 1);
+            const sumR = ratios.reduce((a, b) => a + b, 0);
+            const h = row.full
+              ? (W - GAP * (row.items.length - 1)) / sumR
+              : target;
+            row.items.forEach((el, k) => {
+              el.style.width = ratios[k] * h + "px";
+              el.style.height = h + "px";
+              rowEl.appendChild(el);
+            });
+            if (!row.full) {
+              const cute = row.items.find((el) => el.classList.contains("cute"));
+              if (cute) {
+                const others = row.items
+                  .filter((el) => el !== cute)
+                  .reduce((a, el) => a + parseFloat(el.style.width), 0);
+                cute.style.width = W - others - GAP * (row.items.length - 1) + "px";
+              }
+            }
+            grid.appendChild(rowEl);
+          });
+        });
+      }
+      addEventListener("resize", layout);
+      layout();
+      // ampliar: mostra a foto inteira, com a proporção dela
+      photos.forEach((b, i) => {
+        b.onclick = () => {
+          const l = $("#lbimg");
+          l.className = "img";
+          l.style.backgroundImage = "";
+          l.textContent = labels[i] || "";
+          setImg(l, CONFIG.imagens.galeria[i]);
+          const r = +b.dataset.r || 1;
+          const maxW = Math.min(innerWidth * 0.92, 720),
+            maxH = innerHeight * 0.85;
+          let w = maxW,
+            h = w / r;
+          if (h > maxH) {
+            h = maxH;
+            w = h * r;
+          }
+          l.style.width = w + "px";
+          l.style.height = h + "px";
+          $("#lb").classList.add("on");
+        };
+      });
+      $("#lb").onclick = () => $("#lb").classList.remove("on");
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") $("#lb").classList.remove("on");
+      });
+      // contatos do rodapé (só mostra o que foi preenchido)
+      const ct = [];
+      if (CONFIG.whatsapp)
+        ct.push(
+          `<a href="${wa()}" target="_blank" rel="noopener">WhatsApp</a>`,
+        );
+      if (CONFIG.instagram)
+        ct.push(
+          `<a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a>`,
+        );
+      if (CONFIG.tiktok)
+        ct.push(
+          `<a href="${CONFIG.tiktok}" target="_blank" rel="noopener">TikTok</a>`,
+        );
+      if (CONFIG.endereco) ct.push(CONFIG.endereco);
+      if (CONFIG.horarios) ct.push(CONFIG.horarios);
+      $("#contatos").innerHTML = ct.length
+        ? ct.map((c) => `<li>${c}</li>`).join("")
+        : "<li>Preencha os dados de contato no bloco CONFIG do arquivo.</li>";
+      // menu
+      const bg = $("#burger"),
+        nv = $("#nav");
+      bg.onclick = () => {
+        const o = nv.classList.toggle("open");
+        bg.setAttribute("aria-expanded", o);
+      };
+      $$("nav a").forEach(
+        (a) =>
+          (a.onclick = () => {
+            nv.classList.remove("open");
+            bg.setAttribute("aria-expanded", false);
+          }),
+      );
+      const hd = $("header");
+      const sc = () => hd.classList.toggle("on", scrollY > 30);
+      sc();
+      addEventListener("scroll", sc, { passive: true });
+      // aparecer ao rolar
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.15 },
+      );
+      $$(".rv").forEach((e) => io.observe(e));
+    </script>
+  </body>
+</html>
